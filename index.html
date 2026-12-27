@@ -179,16 +179,6 @@
 
   var toast = document.getElementById('toast');
   var hideTimer;
-  btn.addEventListener('click', function(){
-    var a = document.createElement('a');
-    a.href = url;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    toast.classList.add('show');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2500);
-  });
 
   /* тумблер на плашке — тема */
   document.addEventListener('click', function(e){
