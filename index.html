@@ -174,31 +174,14 @@
     frag.appendChild(s);
   }
   layer.appendChild(frag);
-
-  /* скачка файла: собираем демо-файл языка и отдаём браузеру */
-  var demo =
-    '# Пример программы на языке Богатыръ\n' +
-    '# всё — молвить, уставити, аче — по-русски\n\n' +
-    'молвить "Привет, миръ!"\n\n' +
-    'уставити имя = "Богатыръ"\n\n' +
-    'аче имя = "Богатыръ" {\n' +
-    '    молвить "Языкъ полностью на русскомъ!"\n' +
-    '} инече {\n' +
-    '    молвить "Кто ты таковъ?"\n' +
-    '}\n\n' +
-    'повторити разъ от 1 до 3 {\n' +
-    '    молвить "Слава, разъ " + разъ\n' +
-    '}\n';
   var blob = new Blob([demo], {type: 'text/plain;charset=utf-8'});
   var url = URL.createObjectURL(blob);
 
-  var btn = document.getElementById('dl');
   var toast = document.getElementById('toast');
   var hideTimer;
   btn.addEventListener('click', function(){
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'bogatyr-demo.txt';
     document.body.appendChild(a);
     a.click();
     a.remove();
